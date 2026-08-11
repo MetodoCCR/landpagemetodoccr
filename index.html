@@ -376,6 +376,7 @@
     box-shadow:0 24px 60px -28px rgba(0,0,0,.7);
   }
   .offer-dark .price-box .pb-from s{text-decoration-color:var(--dourado)}
+  .offer-dark .price-box .pb-from b{color:var(--dourado-claro)}
   .offer-dark .price-box .pb-now .v{color:var(--dourado-claro)}
   .offer-dark .price-box .pb-inst b{color:var(--dourado-claro)}
   .offer-dark .btn-primary{background:var(--dourado);color:#1a1612}
@@ -400,14 +401,28 @@
     display:inline-flex;flex-direction:column;align-items:center;gap:4px;
     background:var(--creme);color:var(--terracota-esc);border-radius:24px;padding:34px 56px;margin:0 auto 26px;box-shadow:var(--shadow);
   }
-  .price-box .pb-from{font-size:1.05rem;font-weight:500;opacity:.7}
-  .price-box .pb-from s{text-decoration-thickness:2px;text-decoration-color:var(--terracota)}
-  .price-box .pb-now{display:flex;align-items:baseline;gap:10px;line-height:1;margin-top:2px}
+  .price-box .pb-from{font-size:1.05rem;font-weight:500;opacity:.85;margin-top:10px}
+  .price-box .pb-from s{text-decoration-thickness:2px;text-decoration-color:var(--terracota);opacity:.65}
+  .price-box .pb-from b{color:var(--terracota);font-weight:700}
+  .price-box .pb-now{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:6px 12px;line-height:1;margin-top:2px}
+  .price-box .pb-now .lead{font-weight:700;font-size:1.3rem;opacity:.8}
   .price-box .pb-now .by{font-family:'Playfair Display',serif;font-style:italic;font-size:1.5rem;opacity:.85}
-  .price-box .pb-now .v{font-weight:800;font-size:clamp(2.8rem,11vw,4.4rem);letter-spacing:-.03em;color:var(--terracota)}
-  .price-box .pb-inst{font-weight:600;font-size:1.1rem;margin-top:8px}
+  .price-box .pb-now .v{font-weight:800;font-size:clamp(2.4rem,9vw,3.8rem);letter-spacing:-.03em;color:var(--terracota)}
+  .price-box .pb-now .pb-cc{font-size:.92rem;font-weight:500;opacity:.7;align-self:center;margin-left:2px;white-space:nowrap}
+  .price-box .pb-inst{font-weight:600;font-size:1.1rem;margin-top:8px;line-height:1.35}
   .price-box .pb-inst b{color:var(--terracota)}
   .price-box .pb-vista{font-size:.92rem;opacity:.7;margin-top:2px}
+
+  /* ---------- contador de vagas restantes ---------- */
+  .vagas-count{
+    display:flex;width:fit-content;align-items:center;gap:10px;
+    background:var(--terracota);border:1px solid rgba(255,255,255,.25);
+    box-shadow:0 14px 32px -14px rgba(181,97,60,.7);
+    border-radius:999px;padding:11px 26px;font-weight:700;font-size:.98rem;
+    color:var(--creme);margin:6px auto 26px;letter-spacing:.01em;
+  }
+  .vagas-count .vc-dot{width:8px;height:8px;border-radius:50%;background:var(--creme);animation:pulse2 1.3s infinite}
+  .vagas-count #vagasNum{display:inline-block;min-width:1.4ch;text-align:center;transition:transform .25s ease;font-variant-numeric:tabular-nums;font-weight:800;font-size:1.15em}
 
   /* ---------- objection ---------- */
   .obj{max-width:720px}
@@ -438,9 +453,6 @@
   .foot-bottom{max-width:1120px;margin:36px auto 0;padding-top:24px;border-top:1px solid rgba(243,233,210,.16);font-size:.82rem;opacity:.6;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
 
   /* ---------- responsive ---------- */
-  @media(max-width:900px){
-    .gallery{grid-template-columns:repeat(2,1fr)}
-  }
   @media(max-width:760px){
     .duo .duo-grid{grid-template-columns:1fr}
     .duo .duo-photo{min-height:300px}
@@ -668,15 +680,21 @@
 <!-- ESCASSEZ / OFERTA -->
 <section class="offer offer-dark" data-animate>
   <div class="wrap">
-    <span class="lote reveal"><span class="tick"></span> 1º lote · acaba quando esgotar</span>
+    <span class="lote reveal"><span class="tick"></span> Última chance</span>
     <h2 class="title reveal" style="color:var(--creme)">Quando fechar, <span class="ital">fechou.</span></h2>
-    <p class="fechou reveal">São <b style="color:var(--dourado-claro)">poucas vagas</b> na primeira turma.<br>A gente quer acompanhar cada aluna de perto.</p>
+    <p class="fechou reveal">Aproveite as nossas condições finais<br>para as últimas vagas.</p>
     <div class="price-box reveal">
-      <span class="pb-from"><s>de R$ 1.500</s></span>
-      <span class="pb-now"><span class="by">por</span><span class="v">R$ 999,99</span></span>
-      <span class="pb-inst">ou em até <b>12x de R$ 83,33</b></span>
-      <span class="pb-vista">no cartão de crédito</span>
+      <span class="pb-now">
+        <span class="lead">Apenas</span>
+        <span class="v">6x</span>
+        <span class="by">de</span>
+        <span class="v">R$ 83,17</span>
+        <span class="pb-cc">no cartão de crédito</span>
+      </span>
+      <span class="pb-inst">Aproveite esse desconto<br>de <b>67%</b> agora mesmo!!!!</span>
+      <span class="pb-from">Uma economia de <s>R$ 1.500</s><br>por apenas <b>R$ 499!</b></span>
     </div>
+    <div class="vagas-count reveal" aria-live="polite"><span class="vc-dot"></span> Restam <span id="vagasNum">10</span> vagas nesta turma</div>
     <div class="hero-cta" style="justify-content:center;align-items:center;gap:14px 18px">
       <a class="btn btn-primary btn-lg reveal" href="https://chk.eduzz.com/7WXGBDBY0A">Garantir minha vaga <span class="arrow">→</span></a>
       <a class="cta-badge reveal" href="https://chat.whatsapp.com/L4Ibs23IKRzDCSNE0vrHpM?mode=gi_t" target="_blank" rel="noopener" style="text-decoration:none"><span class="star">★</span> Entrar no grupo VIP</a>
@@ -750,6 +768,24 @@
     if(ubar){ document.documentElement.style.setProperty('--ubar-h', ubar.offsetHeight + 'px'); }
   }
   setUbarH(); window.addEventListener('resize', setUbarH);
+
+  /* ---------- contador de vagas restantes (10 → 0, em loop) ---------- */
+  (function(){
+    var el = document.getElementById('vagasNum');
+    if(!el) return;
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var n = 10;
+    function tick(){
+      el.textContent = n;
+      if(!reduceMotion){
+        el.style.transform = 'scale(1.35)';
+        setTimeout(function(){ el.style.transform = 'scale(1)'; }, 220);
+      }
+      n = (n > 0) ? n - 1 : 10;
+    }
+    tick();
+    if(!reduceMotion){ setInterval(tick, 2400); }
+  })();
 
   /* ---------- contagem regressiva ---------- */
   (function(){
